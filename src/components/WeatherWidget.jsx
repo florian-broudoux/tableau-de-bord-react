@@ -20,11 +20,11 @@ function WeatherWidget({ latitude, longitude, ville }) {
                     timezone: 'Europe/Paris',
                 });
 
-                const reponse = await fetch(`https://api.open-meteo.com/v1/forecast?${parametres}`)
+                const reponse = await fetch(`https://api.open-meteo.com/v1/forecast?${parametres}`);
 
                 if (!reponse.ok) throw new Error(`Erreur ${reponse.status}`);
 
-                const donnees = await reponse.json()
+                const donnees = await reponse.json();
                 if (!ignore) setMeteo(donnees.current);
             } catch (err) {
                 if (!ignore) setErreur(err.message);
@@ -34,28 +34,28 @@ function WeatherWidget({ latitude, longitude, ville }) {
         }
         charger();
 
-        return() => {
+        return () => {
             ignore = true;
         };
     }, [latitude, longitude]);
 
     let contenu;
-        if (loading) {
-            contenu = <p role="status">⏳ Chargement de la météo…</p>;
-        } else if (erreur) {
-            contenu = (
+    if (loading) {
+        contenu = <p role="status">⏳ Chargement de la météo…</p>;
+    } else if (erreur) {
+        contenu = (
             <p className="form-error" role="alert">
                 Impossible de charger la météo : {erreur}
             </p>
         );
-        } else {
-            contenu = (
+    } else {
+        contenu = (
             <>
                 <p className="temperature">{Math.round(meteo.temperature_2m)} °C</p>
                 <p className="muted">Vent : {Math.round(meteo.wind_speed_10m)} km/h</p>
             </>
         );
-        }
+    }
 
     return (
         <section className="card">
