@@ -10,17 +10,17 @@ function Navbar() {
                 <ul className="navbar-links">
                     <li>
                         <NavLink to="/" end>
-                            Accueil
+                           🏠 Accueil
                         </NavLink>
                     </li>
                     <li>
-                        <NavLink to="/tasks">Tâches</NavLink>
+                        <NavLink to="/tasks">✅ Tâches</NavLink>
                     </li>
                     <li>
-                        <NavLink to="/notes">Notes</NavLink>
+                        <NavLink to="/notes">📝 Notes</NavLink>
                     </li>
                     <li>
-                        <NavLink to="/settings">Paramètres</NavLink>
+                        <NavLink to="/settings">⚙️ Paramètres</NavLink>
                     </li>
                 </ul>
             </nav>
