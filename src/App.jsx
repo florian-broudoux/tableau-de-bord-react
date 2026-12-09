@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import WeatherWidget from './components/WeatherWidget';
 
 function App() {
     const [nomUtilisateur, SetNomUtilisateur] = useState('Visiteur');
@@ -8,7 +9,6 @@ function App() {
         document.title = `Tableau de bord - ${nomUtilisateur}`;
     }, [nomUtilisateur]);
 
-    // À faire : effet 2, le minuteur (avec son nettoyage !)
     useEffect(() => {
         const idTimer = setInterval(() => {
             SetSecondesActivite((s) => s + 1);
@@ -24,10 +24,14 @@ function App() {
             <h1>Mon tableau de bord</h1>
             <p>Bienvenue, {nomUtilisateur} !</p>
 
+            <div className='cards'>
             <section className="card">
                 <h2>Session en cours</h2>
                 <p>Temps de session : {secondesActivite} secondes</p>
             </section>
+
+            <WeatherWidget latitude={50.3591} longitude={3.5251} ville="Valenciennes"/>
+            </div>
 
             <div className="form-field">
                 <label htmlFor="prenom" className="form-label">
