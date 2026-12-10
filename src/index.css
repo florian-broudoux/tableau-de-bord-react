@@ -457,7 +457,6 @@ a {
     }
 }
 
-
 @media (max-width: 640px) {
     .navbar {
         flex-direction: column;
@@ -470,4 +469,3 @@ a {
         justify-content: center;
     }
 }
-

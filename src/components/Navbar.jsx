@@ -10,7 +10,7 @@ function Navbar() {
                 <ul className="navbar-links">
                     <li>
                         <NavLink to="/" end>
-                           🏠 Accueil
+                            🏠 Accueil
                         </NavLink>
                     </li>
                     <li>
