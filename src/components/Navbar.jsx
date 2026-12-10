@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router';
+import ThemeToggle from './ThemeToggle';
 
 function Navbar() {
     return (
@@ -24,6 +25,7 @@ function Navbar() {
                     </li>
                 </ul>
             </nav>
+            <ThemeToggle />
         </header>
     );
 }

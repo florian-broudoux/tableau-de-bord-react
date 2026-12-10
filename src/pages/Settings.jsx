@@ -1,12 +1,23 @@
 import { useState } from 'react';
+import useTheme from '../hooks/useTheme';
+import ThemeToggle from '../components/ThemeToggle';
 
 function Settings() {
     const [prenom, setPrenom] = useState('Visiteur');
+    const { theme } = useTheme();
 
     return (
         <>
             <title>Paramètres – Mon tableau de bord</title>
             <h1>Paramètres</h1>
+
+            <section className="card">
+                <h2>Apparence</h2>
+                <p>
+                    Thème actuel : <strong>{theme === 'dark' ? 'Sombre' : 'Clair'}</strong>
+                </p>
+                <ThemeToggle />
+            </section>
 
             <section className="card">
                 <h2>Profil</h2>
