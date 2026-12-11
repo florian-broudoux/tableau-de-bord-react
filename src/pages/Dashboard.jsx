@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
 import WeatherWidget from '../components/WeatherWidget';
+import { Link } from 'react-router';
+import useTasks from '../hooks/useTasks';
 
 function Dashboard() {
     const [secondesActivite, SetSecondesActivite] = useState(0);
+    const { state } = useTasks();
 
     useEffect(() => {
         const idTimer = setInterval(() => {
@@ -13,6 +16,9 @@ function Dashboard() {
             clearInterval(idTimer);
         };
     }, []);
+
+    const totalTaches = state.tasks.length;
+    const tachesEnCours = state.tasks.filter((t) => !t.done).length;
 
     return (
         <>
@@ -27,6 +33,17 @@ function Dashboard() {
                 </section>
 
                 <WeatherWidget latitude={50.3591} longitude={3.5251} ville="Valenciennes" />
+
+                <section className="card">
+                    <h2>Mes tâches</h2>
+                    <p>
+                        <strong>{tachesEnCours}</strong> à faire sur <strong>{totalTaches}</strong>
+                    </p>
+                    {totalTaches > 0 && tachesEnCours === 0 && (
+                        <p>Bravo, toutes vos tâches sont terminées !</p>
+                    )}
+                    <Link to="/tasks">Voir mes tâches</Link>
+                </section>
             </div>
         </>
     );

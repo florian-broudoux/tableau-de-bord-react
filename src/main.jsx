@@ -4,13 +4,16 @@ import './index.css';
 import App from './App.jsx';
 import { BrowserRouter } from 'react-router';
 import ThemeProvider from './context/ThemeProvider.jsx';
+import TasksProvider from './context/TasksProvider.jsx';
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
         <ThemeProvider>
-            <BrowserRouter>
-                <App />
-            </BrowserRouter>
+            <TasksProvider>
+                <BrowserRouter>
+                    <App />
+                </BrowserRouter>
+            </TasksProvider>
         </ThemeProvider>
     </StrictMode>,
 );

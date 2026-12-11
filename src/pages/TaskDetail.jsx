@@ -1,11 +1,12 @@
 import { useNavigate, useParams, Link } from 'react-router';
-import taches from '../data/taches';
+import useTasks from '../hooks/useTasks';
 
 function TaskDetail() {
     const { id } = useParams();
     const navigate = useNavigate();
+    const { state, dispatch } = useTasks();
 
-    const tache = taches.find((t) => t.id === Number(id));
+    const tache = state.tasks.find((t) => t.id === Number(id));
 
     if (!tache) {
         return (
@@ -18,6 +19,11 @@ function TaskDetail() {
                 </Link>
             </>
         );
+    }
+
+    function handleSupprimer() {
+        dispatch({ type: 'SUPPRIMER', payload: tache.id });
+        navigate('/tasks');
     }
 
     return (
@@ -38,6 +44,19 @@ function TaskDetail() {
                 <h2>Description</h2>
                 <p>{tache.description}</p>
             </section>
+
+            <div className="actions">
+                <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => dispatch({ type: 'COMPLETER', payload: tache.id })}
+                >
+                    {tache.done ? 'Marquer comme à faire' : 'Marquer comme terminée'}
+                </button>
+                <button type="button" className="btn btn-danger" onClick={handleSupprimer}>
+                    Supprimer la tâche
+                </button>
+            </div>
         </>
     );
 }
