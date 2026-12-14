@@ -1,43 +1,16 @@
-import { useEffect, useState } from 'react';
+import useFetch from '../hooks/useFetch';
 
 function WeatherWidget({ latitude, longitude, ville }) {
-    const [meteo, setMeteo] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [erreur, setErreur] = useState(null);
+    const parametres = new URLSearchParams({
+        latitude,
+        longitude,
+        current: 'temperature_2m,weather_code,wind_speed_10m',
+        timezone: 'Europe/Paris',
+    });
 
-    useEffect(() => {
-        let ignore = false;
-
-        async function charger() {
-            setLoading(true);
-            setErreur(null);
-
-            try {
-                const parametres = new URLSearchParams({
-                    latitude,
-                    longitude,
-                    current: 'temperature_2m,weather_code,wind_speed_10m',
-                    timezone: 'Europe/Paris',
-                });
-
-                const reponse = await fetch(`https://api.open-meteo.com/v1/forecast?${parametres}`);
-
-                if (!reponse.ok) throw new Error(`Erreur ${reponse.status}`);
-
-                const donnees = await reponse.json();
-                if (!ignore) setMeteo(donnees.current);
-            } catch (err) {
-                if (!ignore) setErreur(err.message);
-            } finally {
-                if (!ignore) setLoading(false);
-            }
-        }
-        charger();
-
-        return () => {
-            ignore = true;
-        };
-    }, [latitude, longitude]);
+    const { data, loading, erreur } = useFetch(
+        `https://api.open-meteo.com/v1/forecast?${parametres}`,
+    );
 
     let contenu;
     if (loading) {
@@ -51,8 +24,8 @@ function WeatherWidget({ latitude, longitude, ville }) {
     } else {
         contenu = (
             <>
-                <p className="temperature">{Math.round(meteo.temperature_2m)} °C</p>
-                <p className="muted">Vent : {Math.round(meteo.wind_speed_10m)} km/h</p>
+                <p className="temperature">{Math.round(data.current.temperature_2m)} °C</p>
+                <p className="muted">Vent : {Math.round(data.current.wind_speed_10m)} km/h</p>
             </>
         );
     }

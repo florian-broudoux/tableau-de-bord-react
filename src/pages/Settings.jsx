@@ -1,9 +1,9 @@
-import { useState } from 'react';
 import useTheme from '../hooks/useTheme';
 import ThemeToggle from '../components/ThemeToggle';
+import useLocalStorage from '../hooks/useLocalStorage';
 
 function Settings() {
-    const [prenom, setPrenom] = useState('Visiteur');
+    const [prenom, setPrenom] = useLocalStorage('prenom', 'Visiteur');
     const { theme } = useTheme();
 
     return (

@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 import WeatherWidget from '../components/WeatherWidget';
 import { Link } from 'react-router';
 import useTasks from '../hooks/useTasks';
+import useLocalStorage from '../hooks/useLocalStorage';
 
 function Dashboard() {
     const [secondesActivite, SetSecondesActivite] = useState(0);
     const { state } = useTasks();
+    const [prenom] = useLocalStorage('prenom', 'Visiteur');
 
     useEffect(() => {
         const idTimer = setInterval(() => {
@@ -23,7 +25,7 @@ function Dashboard() {
     return (
         <>
             <title>Accueil - Mon tableau de bord</title>
-            <h1>Tableau de bord</h1>
+            <h1>Bonjour, {prenom}</h1>
             <p className="muted">Bienvenue sur votre espace personnel.</p>
 
             <div className="cards">
