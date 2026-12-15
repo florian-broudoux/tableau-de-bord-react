@@ -1,16 +1,21 @@
-# React + Vite
+# Mon tableau de bord React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Tableau de bord personnel réalisé pendant la mission « React.js, aller plus loin » : minuteur de session, météo de Paris (API Open-Meteo), tâches (ajout validé, filtres, détail, suppression), notes rapides, thème clair ou sombre. Tout est enregistré dans le navigateur.
 
-Currently, two official plugins are available:
+## En ligne
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Application : https://votre-pseudo.github.io/tableau-de-bord-react/
+- Dépôt : https://github.com/votre-pseudo/tableau-de-bord-react
 
-## React Compiler
+## Lancer le projet
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+    npm install
+    npm run dev
 
-## Expanding the ESLint configuration
+Autres commandes : `npm run lint` (ESLint), `npm run format` (Prettier), `npm run build` puis `npm run preview` (version de production).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Ce que j'ai utilisé
+
+React 19, Vite 8, React Router 8 (`HashRouter` pour GitHub Pages), `useEffect`, `useContext`, `useReducer`, hooks personnalisés (`useFetch`, `useLocalStorage`), chargement des pages à la demande (`lazy` et `Suspense`).
+
+Données météo : [Open-Meteo.com](https://open-meteo.com/) (licence CC BY 4.0).

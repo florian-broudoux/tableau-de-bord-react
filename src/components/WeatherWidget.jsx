@@ -1,16 +1,8 @@
 import useFetch from '../hooks/useFetch';
+import { construireUrlMeteo, decrireMeteo } from '../services/api';
 
 function WeatherWidget({ latitude, longitude, ville }) {
-    const parametres = new URLSearchParams({
-        latitude,
-        longitude,
-        current: 'temperature_2m,weather_code,wind_speed_10m',
-        timezone: 'Europe/Paris',
-    });
-
-    const { data, loading, erreur } = useFetch(
-        `https://api.open-meteo.com/v1/forecast?${parametres}`,
-    );
+    const { data, loading, erreur } = useFetch(construireUrlMeteo(latitude, longitude));
 
     let contenu;
     if (loading) {
@@ -25,6 +17,7 @@ function WeatherWidget({ latitude, longitude, ville }) {
         contenu = (
             <>
                 <p className="temperature">{Math.round(data.current.temperature_2m)} °C</p>
+                <p>{decrireMeteo(data.current.weather_code)}</p>
                 <p className="muted">Vent : {Math.round(data.current.wind_speed_10m)} km/h</p>
             </>
         );
